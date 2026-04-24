@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frederico Emilio Bührer – Aviation Engineering & Project Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --navy-light: #1a3055;
+    --steel: #2c4a6e;
+    --sky: #4a90c4;
+    --sky-light: #7ab8e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-muted: #8ba4bf;
+    --text-mid: #b8cfe0;
+    --border: rgba(74,144,196,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,22,40,0.98) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(44,74,110,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,144,196,0.1) 0%, transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0d1e38 100%);
+  }
+
+  /* Animated runway lines */
+  .runway {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 52%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+
+  .runway-lines {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        -15deg,
+        transparent 0px,
+        transparent 28px,
+        rgba(74,144,196,0.6) 28px,
+        rgba(74,144,196,0.6) 29px
+      );
+    animation: shiftLines 12s linear infinite;
+  }
+
+  @keyframes shiftLines {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 12rem 4rem 6rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-name span {
+    color: var(--sky-light);
+    font-style: italic;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.85s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    padding: 0.9rem 2.5rem;
+    border: 1px solid rgba(74,144,196,0.5);
+    color: var(--sky-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--sky);
+    background: rgba(74,144,196,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Hero right side – aircraft SVG visualization */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.9s forwards;
+  }
+
+  .aircraft-ring {
+    position: relative;
+    width: 420px;
+    height: 420px;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate 30s linear infinite;
+  }
+
+  .ring-1 { width: 420px; height: 420px; border-color: rgba(74,144,196,0.08); }
+  .ring-2 { width: 330px; height: 330px; border-color: rgba(74,144,196,0.12); animation-duration: 20s; animation-direction: reverse; }
+  .ring-3 { width: 240px; height: 240px; border-color: rgba(201,168,76,0.15); animation-duration: 14s; }
+
+  .ring::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .ring-2::after { background: var(--sky); box-shadow: 0 0 12px var(--sky); }
+  .ring-3::after { background: var(--gold-light); box-shadow: 0 0 8px var(--gold-light); }
+
+  @keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .aircraft-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .aircraft-icon {
+    font-size: 5rem;
+    filter: drop-shadow(0 0 30px rgba(74,144,196,0.6));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-12px) rotate(-15deg); }
+  }
+
+  .aircraft-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--sky);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    position: relative;
+    padding: 6rem 6rem;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .section-title em {
+    color: var(--sky-light);
+    font-style: italic;
+  }
+
+  /* ── EXPERTISE SECTION ── */
+  .expertise {
+    background: linear-gradient(to bottom, var(--navy-mid), var(--navy));
+    border-top: 1px solid var(--border);
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .expertise-card {
+    background: var(--navy-mid);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+    overflow: hidden;
+  }
+
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--sky));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .expertise-card:hover { background: var(--navy-light); }
+  .expertise-card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── TIMELINE ── */
+  .experience {
+    background: var(--navy);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3.35rem;
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-role {
+    font-size: 0.85rem;
+    color: var(--sky-light);
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 700px;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(74,144,196,0.3);
+    color: var(--sky);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CLIENTS STRIP ── */
+  .clients {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 6rem;
+    overflow: hidden;
+  }
+
+  .clients-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .clients-track {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 25s linear infinite;
+    width: max-content;
+  }
+
+  .client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+
+  .client-name:hover { color: var(--sky-light); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── AIRCRAFT TYPES ── */
+  .aircraft-section {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .aircraft-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .aircraft-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .aircraft-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.05);
+    transform: translateY(-4px);
+  }
+
+  .aircraft-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .aircraft-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── EDUCATION ── */
+  .education {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    border-left: 2px solid var(--gold);
+    padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.3s;
+  }
+
+  .edu-card:hover { background: rgba(201,168,76,0.04); }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact-icon { font-size: 1.5rem; }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--sky-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-value:hover { color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 6rem;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 6rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 8rem 2rem 3rem; }
+    .hero-visual { padding: 2rem; transform: scale(0.7); }
+    section { padding: 4rem 2rem; }
+    .clients { padding: 3rem 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .aircraft-grid { grid-template-columns: repeat(2, 1fr); }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-grid { gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">FEB · Aviation Engineering</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#aircraft">Fleet</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="runway"><div class="runway-lines"></div></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Aviation Professional</div>
+    <h1 class="hero-name">Frederico<br>Emilio <span>Bührer</span></h1>
+    <p class="hero-title">Aircraft Engineering & Project Management</p>
+    <p class="hero-desc">
+      Over 35 years delivering excellence across aircraft overhaul, transition, and airworthiness management. A trusted technical authority for airlines, MROs, and leasing companies worldwide.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">35+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">15+</span>
+        <span class="stat-label">International Clients</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">Aircraft Types</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Career</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="aircraft-ring">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="aircraft-center">
+        <div class="aircraft-icon">✈</div>
+        <div class="aircraft-label">MRO · PM · Audit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-tag">Core Capabilities</div>
+  <h2 class="section-title">Areas of <em>Deep Expertise</em></h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <span class="card-icon">🛠️</span>
+      <div class="card-title">Aircraft Overhaul & MRO</div>
+      <p class="card-desc">End-to-end management of aircraft overhaul projects from contract signature through final invoice. Cross-functional team leadership with strict deadline compliance.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="card-icon">📋</span>
+      <div class="card-title">Technical Project Management</div>
+      <p class="card-desc">Full lifecycle PM for aircraft transitions, deliveries, and redeliveries. Daily stakeholder management between customers, departments, and regulatory authorities.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="card-icon">🔍</span>
+      <div class="card-title">Records Audit & Compliance</div>
+      <p class="card-desc">Thorough audit of aircraft technical records ensuring compliance with lease terms and regulatory authority requirements (ANAC, EASA, FAA equivalent bodies).</p>
+    </div>
+    <div class="expertise-card">
+      <span class="card-icon">📊</span>
+      <div class="card-title">Maintenance Planning & Control</div>
+      <p class="card-desc">Fleet Maintenance Program development, manufacturer data implementation, task card management, and ERP systems (SAP PM/PP/PI). Airline authority approval experience.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="card-icon">🌍</span>
+      <div class="card-title">International Consultancy</div>
+      <p class="card-desc">Trusted advisor to airlines across Latin America, the Caribbean, Africa, and beyond. Reorganization of maintenance departments and process improvement initiatives.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="card-icon">⚠️</span>
+      <div class="card-title">Risk Analysis & Quality</div>
+      <p class="card-desc">Project risk assessment with focus on cost, schedule, quality and safety. Benchmarking, total quality control, and reliability program monitoring (actuarial analysis).</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS MARQUEE -->
+<div class="clients">
+  <p class="clients-label">Selected clients & operators</p>
+  <div style="overflow:hidden;">
+    <div class="clients-track" id="marquee">
+      <span class="client-name">VARIG</span>
+      <span class="client-name">Azul Brazilian Airlines</span>
+      <span class="client-name">VIVA Colombia</span>
+      <span class="client-name">LAM – Moçambique</span>
+      <span class="client-name">LIAT Caribbean Airlines</span>
+      <span class="client-name">UNOPS – United Nations</span>
+      <span class="client-name">BRASPRESS</span>
+      <span class="client-name">GECAS</span>
+      <span class="client-name">ILFC</span>
+      <span class="client-name">JETSCAPE / Air Canada</span>
+      <span class="client-name">SIDERAL Air Cargo</span>
+      <span class="client-name">TRIP Brazilian Airlines</span>
+      <span class="client-name">TAAG Angola Airlines</span>
+      <span class="client-name">PASSAREDO</span>
+      <!-- duplicate for seamless loop -->
+      <span class="client-name">VARIG</span>
+      <span class="client-name">Azul Brazilian Airlines</span>
+      <span class="client-name">VIVA Colombia</span>
+      <span class="client-name">LAM – Moçambique</span>
+      <span class="client-name">LIAT Caribbean Airlines</span>
+      <span class="client-name">UNOPS – United Nations</span>
+      <span class="client-name">BRASPRESS</span>
+      <span class="client-name">GECAS</span>
+      <span class="client-name">ILFC</span>
+      <span class="client-name">JETSCAPE / Air Canada</span>
+      <span class="client-name">SIDERAL Air Cargo</span>
+      <span class="client-name">TRIP Brazilian Airlines</span>
+      <span class="client-name">TAAG Angola Airlines</span>
+      <span class="client-name">PASSAREDO</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="experience" id="experience">
+  <div class="section-tag">Professional History</div>
+  <h2 class="section-title">Career <em>Timeline</em></h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 – 2024</div>
+      <div class="timeline-company">FEB Aircraft Technical Consulting / PCA Airworthiness</div>
+      <div class="timeline-role">Technical Consultant & Project Manager – B-737-400F</div>
+      <p class="timeline-desc">Led aircraft transition process for BRASPRESS, managing the complete records team and coordinating the ANAC VTI certification process. Ensured full regulatory compliance throughout the transition.</p>
+      <div class="timeline-tags">
+        <span class="tag">B-737-400F</span>
+        <span class="tag">ANAC VTI</span>
+        <span class="tag">Records Audit</span>
+        <span class="tag">Cargo Conversion</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jan – May 2020</div>
+      <div class="timeline-company">UNOPS – United Nations Office for Project Services</div>
+      <div class="timeline-role">Technical Consultant – Aircraft Document Audits</div>
+      <p class="timeline-desc">Research and auditing of technical documents for Mexican government aircraft. Provided technical monitoring throughout the government aircraft sale process, ensuring all documentation met international standards.</p>
+      <div class="timeline-tags">
+        <span class="tag">Government Fleet</span>
+        <span class="tag">Document Audit</span>
+        <span class="tag">UN Contract</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2015 – 2018</div>
+      <div class="timeline-company">Azul Brazilian Airlines</div>
+      <div class="timeline-role">Technical Consultant & PM – Embraer E-175/190/195</div>
+      <p class="timeline-desc">Managed E-175 delivery process for JETSCAPE/Air Canada and E-190/195 redelivery to JETSCAPE/BACF–PGA/TAP Express with GE. Led records teams and redelivery checks. Ensured invoice accuracy for all contracted MH and materials.</p>
+      <div class="timeline-tags">
+        <span class="tag">E-175</span>
+        <span class="tag">E-190</span>
+        <span class="tag">E-195</span>
+        <span class="tag">Delivery / Redelivery</span>
+        <span class="tag">GECAS</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2014 – 2015</div>
+      <div class="timeline-company">VIVA Colombia</div>
+      <div class="timeline-role">Technical Consultant – Maintenance Planning Reorganization</div>
+      <p class="timeline-desc">Restructured the Aircraft Maintenance Planning Department and Line Maintenance operations. Implemented process improvements across planning and production control to align with international standards.</p>
+      <div class="timeline-tags">
+        <span class="tag">A320</span>
+        <span class="tag">Process Improvement</span>
+        <span class="tag">Dept. Restructuring</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2013 – 2014</div>
+      <div class="timeline-company">LAM – Linhas Aéreas de Moçambique</div>
+      <div class="timeline-role">Technical Consultant – Maintenance Department Management</div>
+      <p class="timeline-desc">Comprehensive improvement of all processes within the Maintenance and Planning Departments covering EMB190, DASH 8 Q400, B-737-500 and B-737-700 fleets. Mentored local engineering teams.</p>
+      <div class="timeline-tags">
+        <span class="tag">EMB190</span>
+        <span class="tag">DASH 8 Q400</span>
+        <span class="tag">B-737-500/700</span>
+        <span class="tag">Africa</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2012</div>
+      <div class="timeline-company">LIAT Caribbean Airlines</div>
+      <div class="timeline-role">Project Manager – Dash 8 Series 300 C-Check Delivery</div>
+      <p class="timeline-desc">Managed delivery of a C-Check Dash 8 Series 300 to GECAS. Coordinated all technical documentation, inspection records, and stakeholder sign-offs within contracted timelines.</p>
+      <div class="timeline-tags">
+        <span class="tag">DASH 8-300</span>
+        <span class="tag">C-Check</span>
+        <span class="tag">GECAS</span>
+        <span class="tag">Caribbean</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2006 – 2009</div>
+      <div class="timeline-company">VEM – VARIG Engineering and Maintenance</div>
+      <div class="timeline-role">Aircraft Project Manager</div>
+      <p class="timeline-desc">Directed aircraft overhaul and redelivery projects from contract signature through final invoice. Led cross-functional, multi-task technical teams. Daily liaison between all company departments and international customers including GECAS, AWAS, KD-Avia, ILFC, and VARIG/GOL.</p>
+      <div class="timeline-tags">
+        <span class="tag">Overhaul PM</span>
+        <span class="tag">Multi-Fleet</span>
+        <span class="tag">GECAS / AWAS / ILFC</span>
+        <span class="tag">Process Improvement</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2002 – 2006</div>
+      <div class="timeline-company">VEM – VARIG Engineering and Maintenance</div>
+      <div class="timeline-role">Maintenance Planning Manager</div>
+      <p class="timeline-desc">Responsible for aircraft manufacturer maintenance planning data implementation and Fleet Maintenance Program approval by aeronautical authorities. Led implementation of ERP SAP PM, PP, and PI modules. Managed TOTAL CARE contracts for VARIG, VARIGLOG, and PLUNA.</p>
+      <div class="timeline-tags">
+        <span class="tag">Fleet Maint. Program</span>
+        <span class="tag">SAP PM/PP/PI</span>
+        <span class="tag">TOTAL CARE</span>
+        <span class="tag">Authority Approval</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">1993 – 2002</div>
+      <div class="timeline-company">VARIG Linhas Aéreas</div>
+      <div class="timeline-role">Aircraft Overhaul Manager</div>
+      <p class="timeline-desc">Led aircraft overhaul and redelivery projects for one of South America's largest airlines. Managed multi-disciplinary teams with full responsibility for cost, schedule, quality, and safety. Established daily operational cadence with customer technical representatives.</p>
+      <div class="timeline-tags">
+        <span class="tag">Wide-body Overhaul</span>
+        <span class="tag">South America</span>
+        <span class="tag">Team Leadership</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">1986 – 1993</div>
+      <div class="timeline-company">VARIG Linhas Aéreas</div>
+      <div class="timeline-role">Planning Production Control Engineer → Hangar Planning Production Manager</div>
+      <p class="timeline-desc">Built foundational expertise in actuarial analysis, component reliability programs, spare parts provisioning, and hangar total quality control. Contributed to SAP ERP blueprint for maintenance management systems. Led progressive from engineer to manager over 7 years.</p>
+      <div class="timeline-tags">
+        <span class="tag">Reliability Engineering</span>
+        <span class="tag">Actuarial Analysis</span>
+        <span class="tag">TQC</span>
+        <span class="tag">SAP Blueprint</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AIRCRAFT TYPES -->
+<section class="aircraft-section" id="aircraft">
+  <div class="section-tag">Fleet Experience</div>
+  <h2 class="section-title">Aircraft <em>Type Coverage</em></h2>
+  <div class="aircraft-grid">
+    <div class="aircraft-card">
+      <div class="aircraft-type">B-737</div>
+      <div class="aircraft-name">Boeing 737 — 400F · 500 · 700</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">B-727</div>
+      <div class="aircraft-name">Boeing 727 — Freighter</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">E-175/190/195</div>
+      <div class="aircraft-name">Embraer E-Jet Family</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">A320</div>
+      <div class="aircraft-name">Airbus A320-214</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">DASH 8</div>
+      <div class="aircraft-name">De Havilland Q300 · Q400</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">DC-10</div>
+      <div class="aircraft-name">McDonnell Douglas DC-10</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">B-767</div>
+      <div class="aircraft-name">Boeing 767 Wide-body</div>
+    </div>
+    <div class="aircraft-card">
+      <div class="aircraft-type">Multi</div>
+      <div class="aircraft-name">Govt. & Special Mission Fleets</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-tag">Academic & Professional Training</div>
+  <h2 class="section-title">Education & <em>Qualifications</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">1981 – 1986</div>
+      <div class="edu-degree">Bachelor of Mechanical Engineering</div>
+      <div class="edu-school">Pontifícia Universidade Católica do Rio Grande do Sul (PUC-RS) · Porto Alegre</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">1997 – 1998</div>
+      <div class="edu-degree">Business Administration for Executives</div>
+      <div class="edu-school">Universidade Federal do Rio Grande do Sul (UFRGS) · Porto Alegre</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2004</div>
+      <div class="edu-degree">Project Management Training</div>
+      <div class="edu-school">PM TECH · In-house Program · Porto Alegre</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Ongoing</div>
+      <div class="edu-degree">Aviation Regulatory Expertise</div>
+      <div class="edu-school">ANAC · EASA · FAA Standards · Continuous Professional Development</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag" style="justify-content:center;">Connect</div>
+  <h2 class="section-title">Open to <em>International Opportunities</em></h2>
+  <p style="color:var(--text-muted);font-size:0.9rem;max-width:500px;margin:0 auto;">Available for consulting engagements, project management roles, and technical advisory positions worldwide.</p>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <span class="contact-icon">📞</span>
+      <span class="contact-label">Phone / WhatsApp</span>
+      <a href="tel:+555199940066" class="contact-value">+55 51 999.400.669</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">✉️</span>
+      <span class="contact-label">Email</span>
+      <a href="mailto:birerfe@gmail.com" class="contact-value">birerfe@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">🌐</span>
+      <span class="contact-label">Based In</span>
+      <span class="contact-value">Porto Alegre, Brazil</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">🛫</span>
+      <span class="contact-label">Availability</span>
+      <span class="contact-value">Global – Remote & On-site</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Frederico Emilio Bührer</div>
+  <p>Aircraft Engineering & Project Management · 35+ Years · International</p>
+  <p>© 2024 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // Intersection observer for timeline animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id], .clients');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
